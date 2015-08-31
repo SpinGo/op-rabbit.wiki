@@ -1,6 +1,8 @@
 ## v1.0.0-RC2
 
-Upgrade notes from RC1 to RC2? It looks like I completely blew my commitment to keep API changes to a minimum at this point. This represents one of the largest API changes, of all. I'm seriously excited about it.
+I completely blew my commitment to keep API changes to a minimum from RC1 onward. As I was working on tutorial, there were several warts that just were nagging me, and I decided it would be best to make radical API changes while the RC label is still in tact.
+
+This represents one of the largest API changes, of all. I'm seriously excited about it.
 
 - `TopicMessage`, `QueueMessage`, `ExchangeMessage` objects have become `Message.topic`, `Message.queue`, `Message.exchange`, etc.
 - `ConfirmedMessage` has become simply `Message`, as it is the default.
