@@ -37,6 +37,8 @@ Here's a complex example using the new Queue definition syntax, showing how easy
 
 ### Others
 
+- `nack` behavior has been simplified. It's no longer communicated as an exception, and providing a reason for message-rejection has been axed. It's gained the parameter `requeue` = `false`, or `requeue` = `true`.
+- `RecoveryStrategy.nack` has been simplified, also. It defaults to `requeue = false`.
 - `RecoveryStrategy.limitedRedeliver` uses a RabbitMQ queue with dead-letter forwarding options and a `TTL` to handle message retry. The messages still go to the back of the line, but the consumer is no longer slowed down in failure mode.
 - The `Directives` queue binding DSL has been updated to incorporate the above changes.
 - `Subscription.register` became `Subscription.run`; The same change applies for the `register` method on a Subscription definition instance.
