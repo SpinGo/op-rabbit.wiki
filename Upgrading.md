@@ -20,7 +20,7 @@ This represents one of the largest API changes, of all. I'm seriously excited ab
   - `Exchange` definitions are generically typed; if you pass an Exchange[Exchange.Topic.Value] to a HeadersBinding, the compiler will yell at you.
 - Modeled Queue / Exchange arguments introduced, providing compiler-level safety for both argument names, types; Where a duration is concerned, the Modeled argument receives a FiniteDuration, which it maps to an integer of milliseconds.
 
-Here's a complex example using the new Queue definition syntax:
+Here's a complex example using the new Queue definition syntax, showing how easy it is to passively declare a queue, and create it if it doesn't exist.
 
 ```scala
     import Queue.ModeledArgs._
