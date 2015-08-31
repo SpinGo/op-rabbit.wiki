@@ -1,3 +1,19 @@
+## v1.0.0-RC2
+
+Upgrade notes from RC1 to RC2? It looks like I completely blew my commitment to keep API changes to a minimum at this point. This represents one of the largest API changes, of all. I'm seriously excited about it.
+
+- `TopicMessage`, `QueueMessage`, `ExchangeMessage` objects have become `Message.topic`, `Message.queue`, `Message.exchange`, etc.
+- `ConfirmedMessage` has become simply `Message`, as it is the default.
+- `UnconfirmedMessage` gained a symmetrical Factory function API (`UnconfirmedMessage.topic`, `UnconfirmedMessage.factory`, etc.)
+- `QueueBinding` has become `Queue`, `ExchangeBinding` has become `Exchange`.
+  - `TopicBinding`, `HeadersBinding`, `FanoutBinding` receive a `Queue` definition and an `Exchange` definition, rather than having the parameters for the creation of each flatten.
+  - `PassiveQueueBinding` has become `Queue.passive`. `Queue.passive` can receive a `Queue` definition which will be used to declare the queue in the event that the queue in question doesn't already exist. 
+  - `Exchange.passive` has been created, similarly, can receive a non-passive `Exchange` definition.
+  - `Exchange` definitions are generically typed; if you pass an Exchange[Exchange.Topic.Value] to a HeadersBinding, the compiler will yell at you.
+- `RecoveryStrategy.limitedRedeliver` uses a RabbitMQ queue with dead-letter forwarding options and a `TTL` to handle message retry. The messages still go to the back of the line, but the consumer is no longer slowed down in failure mode.
+- The `Directives` queue binding DSL has been updated to incorporate the above changes.
+
+
 ## v1.0.0-RC1
 
 ### Overview
