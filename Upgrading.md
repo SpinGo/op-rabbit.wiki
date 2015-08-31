@@ -12,6 +12,7 @@ Upgrade notes from RC1 to RC2? It looks like I completely blew my commitment to 
   - `Exchange` definitions are generically typed; if you pass an Exchange[Exchange.Topic.Value] to a HeadersBinding, the compiler will yell at you.
 - `RecoveryStrategy.limitedRedeliver` uses a RabbitMQ queue with dead-letter forwarding options and a `TTL` to handle message retry. The messages still go to the back of the line, but the consumer is no longer slowed down in failure mode.
 - The `Directives` queue binding DSL has been updated to incorporate the above changes.
+- `Subscription.register` became `Subscription.run`; The same change applies for the `register` method on a Subscription definition instance.
 
 
 ## v1.0.0-RC1
