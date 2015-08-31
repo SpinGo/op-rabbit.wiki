@@ -4,14 +4,39 @@ I completely blew my commitment to keep API changes to a minimum from RC1 onward
 
 This represents one of the largest API changes, of all. I'm seriously excited about it.
 
+### Message publisher changes
+
 - `TopicMessage`, `QueueMessage`, `ExchangeMessage` objects have become `Message.topic`, `Message.queue`, `Message.exchange`, etc.
 - `ConfirmedMessage` has become simply `Message`, as it is the default.
 - `UnconfirmedMessage` gained a symmetrical Factory function API (`UnconfirmedMessage.topic`, `UnconfirmedMessage.factory`, etc.)
+- `QueuePublisher`, `ExchangePublisher`, and `TopicPublisher` have become `Publisher.topic`, `Publisher.exchange`, `Publisher.topic`, etc.; There is only one `Publisher` instance. The factory methods are just for convenience and offer defaults that make sense for each of the scenarios.
+
+### Queue / Exchange definition simplified
+
 - `QueueBinding` has become `Queue`, `ExchangeBinding` has become `Exchange`.
   - `TopicBinding`, `HeadersBinding`, `FanoutBinding` receive a `Queue` definition and an `Exchange` definition, rather than having the parameters for the creation of each flatten.
   - `PassiveQueueBinding` has become `Queue.passive`. `Queue.passive` can receive a `Queue` definition which will be used to declare the queue in the event that the queue in question doesn't already exist. 
   - `Exchange.passive` has been created, similarly, can receive a non-passive `Exchange` definition.
   - `Exchange` definitions are generically typed; if you pass an Exchange[Exchange.Topic.Value] to a HeadersBinding, the compiler will yell at you.
+- Modeled Queue / Exchange arguments introduced, providing compiler-level safety for both argument names, types; Where a duration is concerned, the Modeled argument receives a FiniteDuration, which it maps to an integer of milliseconds.
+
+Here's a complex example using the new Queue definition syntax:
+
+```scala
+    import Queue.ModeledArgs._
+    Queue.passive(
+      Queue(
+        s"op-rabbit.retry.${queueName}",
+        durable = true,
+        arguments = Seq(
+          `x-expires`(30 seconds),
+          `x-message-ttl`(5 minutes),
+          `x-dead-letter-exchange`(""), // default exchange
+          `x-dead-letter-routing-key`(queueName))))
+```
+
+### Others
+
 - `RecoveryStrategy.limitedRedeliver` uses a RabbitMQ queue with dead-letter forwarding options and a `TTL` to handle message retry. The messages still go to the back of the line, but the consumer is no longer slowed down in failure mode.
 - The `Directives` queue binding DSL has been updated to incorporate the above changes.
 - `Subscription.register` became `Subscription.run`; The same change applies for the `register` method on a Subscription definition instance.
