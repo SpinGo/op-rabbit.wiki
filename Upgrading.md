@@ -11,6 +11,12 @@ This represents one of the largest API changes, of all. I'm seriously excited ab
 - `UnconfirmedMessage` gained a symmetrical Factory function API (`UnconfirmedMessage.topic`, `UnconfirmedMessage.factory`, etc.)
 - `QueuePublisher`, `ExchangePublisher`, and `TopicPublisher` have become `Publisher.topic`, `Publisher.exchange`, `Publisher.topic`, etc.; There is only one `Publisher` instance. The factory methods are just for convenience and offer defaults that make sense for each of the scenarios.
 
+### TypedHeader extraction
+
+`TypedHeader` has been introduced to describe message-headers constrained to a specific type (RabbitMQ headers are,  otherwise, untyped and limited to a subset of primitives, Maps and Seqs and some others).
+
+`property(Header("my-custom-header").as[Int])` has become `property(TypedHeader[Int]("my-custom-header"))`.
+
 ### Queue / Exchange definition simplified
 
 - `QueueBinding` has become `Queue`, `ExchangeBinding` has become `Exchange`.
