@@ -35,6 +35,10 @@ Here's a complex example using the new Queue definition syntax, showing how easy
           `x-dead-letter-routing-key`(queueName))))
 ```
 
+### Akka Stream integration
+
+ConfirmedPublisherSink and Sources lost their `name` argument.
+
 ### Others
 
 - `nack` behavior has been simplified. It's no longer communicated as an exception, and providing a reason for message-rejection has been axed. It's gained the parameter `requeue` = `false`, or `requeue` = `true`.
