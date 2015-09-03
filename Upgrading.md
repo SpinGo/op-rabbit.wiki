@@ -1,3 +1,45 @@
+## v1.0.0-RC3
+
+### Message publish / confirm response changed!
+
+When you publish a message, RabbitControl responds with [Message.ConfirmResponse](http://spingo-oss.s3.amazonaws.com/docs/op-rabbit/current/index.html#com.spingo.op_rabbit.Message$), rather than `true` or `false`.
+
+All messages are assigned a sequential [`id`](http://spingo-oss.s3.amazonaws.com/docs/op-rabbit/current/index.html#com.spingo.op_rabbit.Message@id:Long).
+
+### Akka Stream MessagePublisherSink
+
+The sink no longer generates messages for you.
+
+Before:
+```scala
+AckedFlow[T].
+  to(
+    MessagePublisherSink[Int](
+      rabbitControl,
+      Message.factory(Publisher.queue(queueName))))
+```
+
+After:
+```scala
+AckedFlow[T].
+  map(Message.queue(_, queueName)).
+  to(MessagePublisherSink(rabbitControl))
+```
+
+This change allows the stream to dynamically determine message destination and properties from the stream element.
+
+### Config changes
+
+`op-rabbit.topic-exchange-name` defaults to `amq.topic`.
+
+`rabbitmq` config block is no longer recognized.
+
+### Message.apply change
+
+`Message.apply(publisher, data)` is now `Message.apply(data, publisher)`, to be consistent with the rest of the Message factory methods.
+
+```
+
 ## v1.0.0-RC2
 
 I completely blew my commitment to keep API changes to a minimum from RC1 onward. As I was working on tutorial, there were several warts that just were nagging me, and I decided it would be best to make radical API changes while the RC label is still in tact.
