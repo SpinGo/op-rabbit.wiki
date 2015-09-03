@@ -38,8 +38,6 @@ This change allows the stream to dynamically determine message destination and p
 
 `Message.apply(publisher, data)` is now `Message.apply(data, publisher)`, to be consistent with the rest of the Message factory methods.
 
-```
-
 ## v1.0.0-RC2
 
 I completely blew my commitment to keep API changes to a minimum from RC1 onward. As I was working on tutorial, there were several warts that just were nagging me, and I decided it would be best to make radical API changes while the RC label is still in tact.
