@@ -1,3 +1,38 @@
+## v1.0.0-RC4
+
+### TopicBinding et. al
+
+Substitute as follows:
+
+- `TopicBinding(...)` -> `Binding.topic(...)`
+- `FanoutBinding(...)` -> `Binding.fanout(...)`
+- `HeadersBinding(...)` -> `Binding.headers(...)`
+
+### VerifiedQueuePublisher
+
+VerifiedQueuePublisher has been axed in favor for a more general solution. Instead of:
+
+```scala
+val factory = Message.factory(VerifiedQueuePublisher("no-existe"))
+```
+
+You now specify a publisher to a passive queue:
+
+```scala
+val factory = Message.factory(Publisher.queue(Queue.passive("no-existe")))
+```
+
+This change enables other use cases, such as actually defining a queue on first publish
+
+
+```scala
+val factory = Message.factory(Publisher.queue(Queue("ahora-existe")))
+
+val factory = Message.factory(Publisher.exchange(Binding.topic(Queue("ahora-existe", topics = List("los.nachos.*")))))
+
+```
+
+
 ## v1.0.0-RC3
 
 ### Message publish / confirm response changed!
