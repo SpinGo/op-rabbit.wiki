@@ -26,9 +26,14 @@ This change enables other use cases, such as actually defining a queue on first 
 
 
 ```scala
-val factory = Message.factory(Publisher.queue(Queue("ahora-existe")))
+val factory = Message.factory(
+  Publisher.queue(
+    Queue("ahora-existe")))
 
-val factory = Message.factory(Publisher.exchange(Binding.topic(Queue("ahora-existe", topics = List("los.nachos.*")))))
+val factory = Message.factory(
+  Publisher.exchange(
+    Binding.topic(
+      Queue("ahora-existe", topics = List("los.nachos.*")))))
 
 ```
 
