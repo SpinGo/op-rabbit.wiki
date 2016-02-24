@@ -1,3 +1,5 @@
+Is there something you'd like to do that's not included here? [Open an issue](https://github.com/SpinGo/op-rabbit/issues).
+
 # Connecting to multiple VHosts
 
 When instantiating the RabbitControl actor, it is possible to provide a specific connection `com.typesafe.config.Config` block (thus customizing the location from which the actor pulls its configuration).
@@ -45,3 +47,19 @@ val rabbitVHost2 = actorSystem.actorOf(
 ```
 
 When you wish to have a consumer subscribe on vhost1, provide it the `rabbitVHost1` control actor; for vhost2 provide `rabbitVhost2` similarly.
+
+# Connecting without using a config file
+
+RabbitControl can accept a ConnectionParams object, directly: http://spingo-oss.s3.amazonaws.com/docs/op-rabbit/current/index.html#com.spingo.op_rabbit.RabbitControl
+
+```scala
+import com.rabbitmq.client.{Address, ConnectionFactory}
+
+val connectionParams = ConnectionParams(
+  hosts = List(new Address("127.0.0.1", ConnectionFactory.DEFAULT_AMQP_PORT)),
+  username = "admin",
+  password = "very-secret"
+)
+
+actorSystem.actorOf(Props { new RabbitControl(connectionParams) })
+```
