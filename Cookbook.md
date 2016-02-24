@@ -1,5 +1,7 @@
 Is there something you'd like to do that's not included here? [Open an issue](https://github.com/SpinGo/op-rabbit/issues).
 
+Contents:
+
 - [Connecting to multiple VHosts](https://github.com/SpinGo/op-rabbit/wiki/Cookbook#connecting-to-multiple-vhosts)
 - [Connecting without using a config file](https://github.com/SpinGo/op-rabbit/wiki/Cookbook#connecting-without-using-a-config-file)
 
