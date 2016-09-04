@@ -5,7 +5,7 @@ Contents:
 - [Connecting to multiple VHosts](https://github.com/SpinGo/op-rabbit/wiki/Cookbook#connecting-to-multiple-vhosts)
 - [Connecting without using a config file](https://github.com/SpinGo/op-rabbit/wiki/Cookbook#connecting-without-using-a-config-file)
 
-# Connecting to multiple VHosts
+# Connecting to multiple VHosts (or clusters)
 
 When instantiating the RabbitControl actor, it is possible to provide a specific connection `com.typesafe.config.Config` block (thus customizing the location from which the actor pulls its configuration).
 
