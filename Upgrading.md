@@ -1,3 +1,19 @@
+## v1.5.0
+
+Some noteworthy items for upgrading:
+
+- An implicit `RecoveryStrategy` is no longer optional (a default is no longer provided). It used to default to `RecoveryStrategy.limitedDeliver()`.
+
+- `RecoveryStrategy.LimitedDeliver.*` was merged into `RecoveryStrategy`. `RecoveryStrategy.abandonedQueue` is a `RecoveryStrategy`, now. The `AbandonStrategy` type was removed in favor of unification.
+
+- `abandonQueue` / `limitedRedeliver` now preserve original routingKey and exchange in message headers. see `RecoveryStrategy.`x-original-routing-key` and `RecoveryStrategy`.`x-original-exchange`, along with the directives to get the original routingKey / exchange if it exists.
+
+- Arguments required for a `RecoveryStrategy` have been reduced. If you defined your own `RecoveryStrategy`, then you can get the entire delivery payload by using `extract(identity)` in your returned handler.
+
+- `|` erroneously made the apply function run asynchronously. This is no longer.
+
+- `Handler` type has been simplified. Result is communicated by a `Promise[AckResult]`, rather than a `Promise[Either[Rejection, AckOrNack]]`. Valid `AckResult`s live in the companion object. `AckResult` is a sealed trait. `Rejections` are exceptions that are passed via a `AckResult.Fail`.
+
 ## v1.0.0-RC4
 
 ### TopicBinding et. al
