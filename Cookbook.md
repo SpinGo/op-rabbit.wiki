@@ -41,14 +41,14 @@ Then, instantiate the RabbitControl actors as follows:
 ```
 val config = com.typesafe.config.ConfigFactory.load()
 val rabbitVHost1 = actorSystem.actorOf(
-  new RabbitControl(
-    ConnectionParams.fromConfig(
-      config.getConfig("op-rabbit.vhost1"))))
+  Props(classOf[RabbitControl],
+        ConnectionParams.fromConfig(
+          config.getConfig("op-rabbit.vhost1"))))
 
 val rabbitVHost2 = actorSystem.actorOf(
-  new RabbitControl(
-    ConnectionParams.fromConfig(
-      config.getConfig("op-rabbit.vhost2"))))
+  Props(classOf[RabbitControl],
+        ConnectionParams.fromConfig(
+          config.getConfig("op-rabbit.vhost2"))))
 ```
 
 When you wish to have a consumer subscribe on vhost1, provide it the `rabbitVHost1` control actor; for vhost2 provide `rabbitVhost2` similarly.
